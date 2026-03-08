@@ -1,0 +1,144 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Cabinet Grotesk";
+  src: url("/assets/fonts/CabinetGrotesk-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Figtree";
+  src: url("/assets/fonts/Figtree-Variable.woff2") format("woff2");
+  font-weight: 300 900;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+
+    /* Cyan-dominant palette for DunkiT */
+    --background: 0.97 0.005 195;
+    --foreground: 0.18 0.02 240;
+    --card: 1 0 0;
+    --card-foreground: 0.18 0.02 240;
+    --popover: 1 0 0;
+    --popover-foreground: 0.18 0.02 240;
+    --primary: 0.58 0.16 196;
+    --primary-foreground: 1 0 0;
+    --secondary: 0.92 0.03 196;
+    --secondary-foreground: 0.3 0.06 200;
+    --muted: 0.93 0.01 200;
+    --muted-foreground: 0.5 0.04 200;
+    --accent: 0.88 0.06 196;
+    --accent-foreground: 0.3 0.06 200;
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+    --border: 0.88 0.03 196;
+    --input: 0.88 0.03 196;
+    --ring: 0.58 0.16 196;
+
+    /* Chat specific */
+    --chat-bg: 0.94 0.02 196;
+    --sent-bubble: 0.62 0.14 196;
+    --sent-bubble-text: 1 0 0;
+    --received-bubble: 1 0 0;
+    --received-bubble-text: 0.18 0.02 240;
+    --header-bg: 0.52 0.16 196;
+    --header-text: 1 0 0;
+
+    --chart-1: 0.646 0.222 41.116;
+    --chart-2: 0.6 0.118 184.704;
+    --chart-3: 0.398 0.07 227.392;
+    --chart-4: 0.828 0.189 84.429;
+    --chart-5: 0.769 0.188 70.08;
+    --sidebar: 0.985 0 0;
+    --sidebar-foreground: 0.145 0 0;
+    --sidebar-primary: 0.205 0 0;
+    --sidebar-primary-foreground: 0.985 0 0;
+    --sidebar-accent: 0.97 0 0;
+    --sidebar-accent-foreground: 0.205 0 0;
+    --sidebar-border: 0.922 0 0;
+    --sidebar-ring: 0.708 0 0;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Figtree", sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: "Cabinet Grotesk", sans-serif;
+  }
+}
+
+@layer utilities {
+  .chat-wallpaper {
+    background-color: oklch(var(--chat-bg));
+    background-image:
+      radial-gradient(circle at 20% 30%, oklch(0.88 0.05 196 / 0.4) 0%, transparent 50%),
+      radial-gradient(circle at 80% 70%, oklch(0.9 0.04 210 / 0.3) 0%, transparent 50%);
+  }
+
+  .bubble-sent {
+    background-color: oklch(var(--sent-bubble));
+    color: oklch(var(--sent-bubble-text));
+    border-radius: 1.25rem 1.25rem 0.25rem 1.25rem;
+  }
+
+  .bubble-received {
+    background-color: oklch(var(--received-bubble));
+    color: oklch(var(--received-bubble-text));
+    border-radius: 1.25rem 1.25rem 1.25rem 0.25rem;
+    border: 1px solid oklch(var(--border));
+  }
+
+  .chat-header {
+    background-color: oklch(var(--header-bg));
+    color: oklch(var(--header-text));
+  }
+
+  /* Scrollbar styling */
+  .messages-scroll::-webkit-scrollbar {
+    width: 4px;
+  }
+  .messages-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .messages-scroll::-webkit-scrollbar-thumb {
+    background: oklch(0.75 0.08 196);
+    border-radius: 4px;
+  }
+
+  /* Voice recording pulse */
+  @keyframes voice-pulse {
+    0%, 100% { box-shadow: 0 0 0 0 oklch(0.577 0.245 27.325 / 0.6); }
+    50% { box-shadow: 0 0 0 10px oklch(0.577 0.245 27.325 / 0); }
+  }
+  .voice-recording {
+    animation: voice-pulse 1.2s ease-in-out infinite;
+  }
+
+  @keyframes fade-in-up {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .message-appear {
+    animation: fade-in-up 0.2s ease-out;
+  }
+
+  @keyframes slide-in-right {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+  }
+  .slide-in-right {
+    animation: slide-in-right 0.25s ease-out;
+  }
+}
